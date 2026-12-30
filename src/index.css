@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@font-face { font-family: 'Fustat Variable'; font-weight: 200 800; font-display: swap; src: url('../node_modules/@fontsource-variable/fustat/files/fustat-latin-wght-normal.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Fustat Variable'; font-weight: 200 800; font-display: swap; src: url('../node_modules/@fontsource-variable/fustat/files/fustat-arabic-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@theme {
+  --font-sans: 'Fustat Variable', 'Segoe UI', system-ui, sans-serif;
+  /* Pink is the enamel of the lockers, petrol the ink. Yellow marks what to do next, and danger always comes with a sign and words as well. */
+  --color-door: #f58aa7; --color-deep: #d4577c; --color-rose: #fde6ec; --color-want: #ffd21f; --color-warm: #fff4c7; --color-use: #0b6e8f; --color-plate: #fff7ea;
+  --color-ink: #0f3442; --color-mute: #48646e; --color-line: #cfe0e3; --color-wash: #eaf4f5; --color-air: #cbe5e8; --color-card: #ffffff;
+  --color-ok: #0a7350; --color-bad: #b3261e;
+}
+/* In the base layer, so that classes on an element win over these rules. */
+@layer base {
+html, body, #root { height: 100%; overscroll-behavior: none; }
+body { margin: 0; background: var(--color-wash); color: var(--color-ink); font-family: var(--font-sans); font-size: 15.5px; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { text-wrap: balance; font-weight: 700; }
+button { cursor: pointer; } button:disabled { cursor: not-allowed; opacity: 0.4; }
+:focus-visible { outline: 3px solid var(--color-use); outline-offset: 2px; }
+/* Headings and dialogs only receive focus from code, so they need no ring. */
+[tabindex='-1']:focus-visible { outline: none; }
+* { scrollbar-width: thin; scrollbar-color: #9fbcc3 transparent; }
+input[type='range'] { accent-color: var(--color-use); }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border-2 border-ink/20 bg-card px-4 py-1 text-[15px] font-semibold text-ink transition-colors hover:border-ink; }
+  .btn-main { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-ink px-4.5 py-1 text-[15px] font-semibold text-white transition-colors hover:bg-[#1d5267]; }
+  .btn-small { @apply inline-flex min-h-8.5 shrink-0 items-center justify-center gap-1.5 rounded-lg border-2 border-ink/20 bg-card px-3 text-sm leading-tight font-semibold text-ink transition-colors hover:border-ink; }
+  .btn-bare { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border-2 border-ink/35 px-4 py-1 text-[15px] font-semibold text-ink transition-colors hover:border-ink; }
+  .icon-btn { @apply grid size-10 shrink-0 place-items-center rounded-lg transition-colors hover:bg-wash; }
+  .on-door .icon-btn { @apply hover:bg-ink/12; }
+  .day-btn { @apply grid size-10 shrink-0 place-items-center rounded-lg text-ink transition-colors hover:bg-wash disabled:opacity-35; }
+  .chip { @apply inline-flex min-h-9.5 items-center justify-center gap-1.5 rounded-lg border-2 border-line bg-card px-3 text-sm leading-tight font-semibold transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white; }
+  .slot { @apply inline-block min-h-9.5 max-w-full rounded-lg border-2 border-line bg-white px-2.5 text-sm font-semibold text-ink hover:border-ink; }
+  select.slot { text-overflow: ellipsis; appearance: none; padding-inline-end: 26px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2348646e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 9px center / 11px; }
+  [dir='rtl'] select.slot { background-position: left 9px center; }
+}
+.tag { display: inline-block; white-space: nowrap; border-radius: 8px; background: rgb(255 255 255 / 0.97); color: var(--color-ink); padding: 0 9px; font: 600 13px/1.9 var(--font-sans); box-shadow: 0 1px 5px rgb(15 52 66 / 0.4); }
+.tag-at { position: absolute; left: 0; top: 0; will-change: transform; }
+.tag[data-want='true'] { background: var(--color-want); }
+.tag[data-on='true'] { background: var(--color-use); color: #fff; }
+/* What happened today, above the thing it happened to */
+.bubble { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--color-want); color: var(--color-ink); box-shadow: 0 2px 8px rgb(15 52 66 / 0.4); will-change: transform; }
+.bubble svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bubble[data-ok='true'] { background: #fff; color: var(--color-ok); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.rise { animation: rise 0.22s ease-out; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+/* Each way to play is a locker door: enamel, a name plate and slits at the foot. */
+.lockers { display: grid; gap: 8px; perspective: 1400px; }
+.locker { position: relative; border-radius: 5px; background: var(--color-door); color: var(--color-ink); text-align: start; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.35), 0 1px 0 var(--color-deep), 0 3px 8px rgb(15 52 66 / 0.28); transition: transform 0.35s ease, box-shadow 0.35s ease; transform-origin: right; }
+[dir='rtl'] .locker { transform-origin: left; }
+.plate { border-radius: 3px; background: var(--color-plate); box-shadow: 0 1px 2px rgb(15 52 66 / 0.35); }
+.slits { background: repeating-linear-gradient(var(--color-deep) 0 3px, transparent 3px 8px); height: 19px; border-radius: 1px; }
+@media (hover: hover) { .bay { background: var(--color-ink); border-radius: 5px; } .locker:hover { transform: rotateY(-20deg); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.35), -8px 6px 16px rgb(15 52 66 / 0.35); } [dir='rtl'] .locker:hover { transform: rotateY(20deg); } }
+@media (min-width: 1024px) { .lockers { grid-template-columns: repeat(5, 1fr); gap: 10px; } }
+.game { display: grid; height: 100dvh; grid-template: auto minmax(0, 1fr) auto minmax(0, 34dvh) / minmax(0, 1fr); grid-template-areas: 'top' 'view' 'week' 'panel'; }
+@media (min-width: 860px) { .game { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 384px; grid-template-areas: 'top top' 'view panel' 'week panel'; } }
